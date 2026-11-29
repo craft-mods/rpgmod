@@ -29,7 +29,7 @@ public final class RpgEvents {
         if (!leveledUp) {
             player.sendOverlayMessage(
                     Component.translatable("message.rpgmod.xp_gained",
-                            gained, RpgData.level(player), RpgData.xp(player), RpgData.xpToNext(RpgData.level(player))),);
+                            gained, RpgData.level(player), RpgData.xp(player), RpgData.xpToNext(RpgData.level(player))));
         }
     }
 

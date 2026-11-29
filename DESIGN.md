@@ -46,6 +46,8 @@ build.bat で通常どおりビルドできる。
   int enchantmentValue, TagKey<Item> repairItems)`。修理素材は Ingredient ではなく
   アイテムタグで指定する（本Modは `rpgmod:repairs_mythril_tools` タグ＝ミスリルインゴット）。
 - `Ingredient` の正しい場所は `net.minecraft.world.item.crafting.Ingredient`。
+- `Player.displayClientMessage(Component, boolean)` は廃止。アクションバー表示は
+  `sendOverlayMessage(Component)` を使う（CI 2回目のエラー4件で確定）。
 
 ## 未検証・保留
 

@@ -33,8 +33,8 @@ public class FlameWandItem extends Item {
             return InteractionResult.PASS;
         }
         if (!RpgData.consumeMana(serverPlayer, MANA_COST)) {
-            serverPlayer.displayClientMessage(
-                    Component.translatable("message.rpgmod.not_enough_mana", MANA_COST), true);
+            serverPlayer.sendOverlayMessage(
+                    Component.translatable("message.rpgmod.not_enough_mana", MANA_COST));
             return InteractionResult.FAIL;
         }
         Vec3 look = player.getLookAngle();
@@ -44,8 +44,8 @@ public class FlameWandItem extends Item {
         level.addFreshEntity(fireball);
         level.playSound(null, player.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.8f, 1.0f);
         stack.hurtAndBreak(1, serverPlayer, hand);
-        serverPlayer.displayClientMessage(
-                Component.translatable("message.rpgmod.mana_status", RpgData.mana(serverPlayer), RpgData.maxMana(serverPlayer)), true);
+        serverPlayer.sendOverlayMessage(
+                Component.translatable("message.rpgmod.mana_status", RpgData.mana(serverPlayer), RpgData.maxMana(serverPlayer)));
         return InteractionResult.SUCCESS;
     }
 }

@@ -21,8 +21,8 @@ public class ManaBerryItem extends Item {
         ItemStack result = super.finishUsingItem(stack, level, entity);
         if (!level.isClientSide() && entity instanceof ServerPlayer player) {
             RpgData.setMana(player, RpgData.mana(player) + MANA_RESTORE);
-            player.displayClientMessage(
-                    Component.translatable("message.rpgmod.mana_status", RpgData.mana(player), RpgData.maxMana(player)), true);
+            player.sendOverlayMessage(
+                    Component.translatable("message.rpgmod.mana_status", RpgData.mana(player), RpgData.maxMana(player)));
         }
         return result;
     }

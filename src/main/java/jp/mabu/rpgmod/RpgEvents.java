@@ -27,10 +27,9 @@ public final class RpgEvents {
         int gained = 10 + (int) Math.min(90, mob.getMaxHealth());
         boolean leveledUp = RpgData.addXp(player, gained);
         if (!leveledUp) {
-            player.displayClientMessage(
+            player.sendOverlayMessage(
                     Component.translatable("message.rpgmod.xp_gained",
-                            gained, RpgData.level(player), RpgData.xp(player), RpgData.xpToNext(RpgData.level(player))),
-                    true);
+                            gained, RpgData.level(player), RpgData.xp(player), RpgData.xpToNext(RpgData.level(player))),);
         }
     }
 

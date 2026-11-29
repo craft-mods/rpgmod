@@ -3,14 +3,12 @@ package jp.mabu.rpgmod;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.tick.PlayerTickEvent;
-import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 // ゲーム内イベントとRPGシステムをつなぐハンドラ群（サーバー側のみで処理する）
-@Mod.EventBusSubscriber(modid = RpgMod.MODID)
+// Forge 66 のイベントはレコード＋イベントごとの BUS 方式のため、登録は RpgMod 側で行う
 public final class RpgEvents {
     // マナの自然回復の間隔（tick）。この間隔ごとに1回復する
     private static final int MANA_REGEN_INTERVAL = 20;
@@ -19,7 +17,6 @@ public final class RpgEvents {
     }
 
     // モブを倒したら、そのモブの体力に応じたRPG経験値を倒したプレイヤーへ与える
-    @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof Mob mob)) {
             return;
@@ -38,9 +35,8 @@ public final class RpgEvents {
     }
 
     // マナの自然回復
-    @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent.Post event) {
+        if (!(event.player() instanceof ServerPlayer player)) {
             return;
         }
         if (player.tickCount % MANA_REGEN_INTERVAL != 0) {
@@ -52,7 +48,6 @@ public final class RpgEvents {
     }
 
     // ログイン時にレベルボーナスを付け直し、ステータスを知らせる
-    @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             RpgData.applyLevelBonuses(player);
@@ -61,7 +56,6 @@ public final class RpgEvents {
     }
 
     // 死亡・クリア後のプレイヤー作り直しでRPGデータを引き継ぐ
-    @SubscribeEvent
     public static void onPlayerClone(PlayerEvent.Clone event) {
         if (event.getEntity() instanceof ServerPlayer player
                 && event.getOriginal() instanceof ServerPlayer original) {

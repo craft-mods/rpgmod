@@ -3,12 +3,13 @@ package jp.mabu.rpgmod;
 import jp.mabu.rpgmod.item.FlameWandItem;
 import jp.mabu.rpgmod.item.ManaBerryItem;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Ingredient;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.block.Block;
@@ -26,12 +27,15 @@ public final class ModContent {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RpgMod.MODID);
 
+    // ミスリル製ツールの修理素材タグ（中身は data/rpgmod/tags/item/repairs_mythril_tools.json）
+    public static final TagKey<Item> MYTHRIL_REPAIR_ITEMS =
+            TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("rpgmod", "repairs_mythril_tools"));
+
     // ミスリルの素材性能（ダイヤとネザライトの間）
-    // 修理素材の指定はコンパイル検証後に付け直すため、ここでは空の Ingredient にしておく
     public static final ToolMaterial MYTHRIL_MATERIAL = new ToolMaterial(
-            1650, 8.5f, 3.5f, 18,
             BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
-            Ingredient.of());
+            1650, 8.5f, 3.5f, 18,
+            MYTHRIL_REPAIR_ITEMS);
 
     // ミスリル鉱石（深層岩層に生成される。生成設定は data 配下の worldgen JSON で定義）
     public static final RegistryObject<Block> MYTHRIL_ORE = BLOCKS.register("mythril_ore",

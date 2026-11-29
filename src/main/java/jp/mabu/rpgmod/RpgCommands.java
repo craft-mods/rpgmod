@@ -5,16 +5,12 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
-// /rpg コマンド（ステータス確認）
-@Mod.EventBusSubscriber(modid = RpgMod.MODID)
+// /rpg コマンド（ステータス確認）。登録は RpgMod 側でイベントの BUS へ行う
 public final class RpgCommands {
     private RpgCommands() {
     }
 
-    @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         dispatcher.register(Commands.literal("rpg")

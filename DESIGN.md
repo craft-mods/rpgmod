@@ -26,11 +26,29 @@ HUD表示は将来の拡張（その時点でパケットを導入する）。
 ミスリル鉱石の生成はコードではなく JSON で定義する
 （configured/placed feature + `forge:add_features`）。バランス調整がJSONの差し替えで済む。
 
+## 決定 5: コンパイル検証は GitHub Actions の CI で行う（2026-11-29）
+
+Muse の実行環境では Java プロセスのTCP接続が権限レイヤーで遮断され
+（other_tcp を Ask に変えても JVM の接続はリセットされることを実測）、
+ローカルで Gradle を回せない。そのため検証は CI（.github/workflows/ci.yml）に寄せ、
+push のたびにビルド結果を確認する運用にした。ユーザーの手元では build.sh /
+build.bat で通常どおりビルドできる。
+
+## 26.3 / Forge 66 のAPI実測メモ（初回CIのエラー4件から確定）
+
+- イベントは全てレコード＋イベントごとの `BUS` 方式（例: `LivingDeathEvent.BUS`、
+  `TickEvent.PlayerTickEvent.Post.BUS`）。登録は `BUS.addListener(...)` で行い、
+  `@Mod.EventBusSubscriber` は使わない。
+- `SmallFireball` は `net.minecraft.world.entity.projectile.hurtingprojectile` 配下。
+  コンストラクタ `(Level, LivingEntity, Vec3)` は健在。
+- `ToolMaterial` はレコードで、引数は
+  `(TagKey<Block> incorrectBlocks, int durability, float speed, float attackDamageBonus,
+  int enchantmentValue, TagKey<Item> repairItems)`。修理素材は Ingredient ではなく
+  アイテムタグで指定する（本Modは `rpgmod:repairs_mythril_tools` タグ＝ミスリルインゴット）。
+- `Ingredient` の正しい場所は `net.minecraft.world.item.crafting.Ingredient`。
+
 ## 未検証・保留
 
-- コンパイル検証は Muse の実行環境のネットワーク制限（Java のTCP接続が
-  「other_tcp: Deny」で遮断される）により未実施。制限解除後に
-  `./gradlew build` で検証し、API差異があれば本ファイルに記録して直す。
-- ミスリルの剣の修理素材（金床での修理）は、ToolMaterial の修理指定の
-  26.3での正確な形をコンパイル検証で確認してから付ける。
+- ゲーム内での実動作（マナ回復、レベルアップ、鉱石生成など）はユーザーの
+  実機確認待ち。CIで担保できるのはコンパイルまで。
 - マナベリーの入手経路は v1.0.0 ではクリエイティブタブのみ（自然生成は今後）。

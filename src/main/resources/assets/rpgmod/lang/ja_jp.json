@@ -1,0 +1,13 @@
+{
+  "itemGroup.rpgmod": "RPG Mod",
+  "block.rpgmod.mythril_ore": "ミスリル鉱石",
+  "item.rpgmod.mythril_ingot": "ミスリルインゴット",
+  "item.rpgmod.mythril_sword": "ミスリルの剣",
+  "item.rpgmod.flame_wand": "フレイムワンド",
+  "item.rpgmod.mana_berry": "マナベリー",
+  "message.rpgmod.status": "Lv %s（経験値 %s / %s）マナ %s / %s",
+  "message.rpgmod.level_up": "レベルアップ！ Lv %s になった",
+  "message.rpgmod.xp_gained": "+%s XP（Lv %s、経験値 %s / %s）",
+  "message.rpgmod.mana_status": "マナ %s / %s",
+  "message.rpgmod.not_enough_mana": "マナが足りない（必要: %s）"
+}

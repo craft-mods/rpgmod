@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  B",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "rpgmod:flame_wand",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "rpgmod:mythril_ore",
+  "result": {
+    "id": "rpgmod:mythril_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

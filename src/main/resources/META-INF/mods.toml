@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="All Rights Reserved"
+issueTrackerURL="https://github.com/craft-mods/rpgmod/issues"
+
+[[mods]]
+modId="rpgmod"
+version="1.0.0"
+displayName="RPG Mod"
+authors="まぶ"
+description='''プレイヤーレベルとマナのRPGシステム、新素材ミスリルを追加するMod。
+モブを倒してレベルを上げ、魔法のワンドで火球を放とう。'''
+
+[[dependencies.rpgmod]]
+    modId="forge"
+    mandatory=true
+    versionRange="[66,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.rpgmod]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.3,26.4)"
+    ordering="NONE"
+    side="BOTH"

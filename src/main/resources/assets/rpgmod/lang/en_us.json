@@ -1,0 +1,13 @@
+{
+  "itemGroup.rpgmod": "RPG Mod",
+  "block.rpgmod.mythril_ore": "Mythril Ore",
+  "item.rpgmod.mythril_ingot": "Mythril Ingot",
+  "item.rpgmod.mythril_sword": "Mythril Sword",
+  "item.rpgmod.flame_wand": "Flame Wand",
+  "item.rpgmod.mana_berry": "Mana Berry",
+  "message.rpgmod.status": "Lv %s (XP %s / %s) Mana %s / %s",
+  "message.rpgmod.level_up": "Level up! You are now Lv %s",
+  "message.rpgmod.xp_gained": "+%s XP (Lv %s, XP %s / %s)",
+  "message.rpgmod.mana_status": "Mana %s / %s",
+  "message.rpgmod.not_enough_mana": "Not enough mana (need: %s)"
+}

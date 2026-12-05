@@ -45,3 +45,7 @@
 ## 開発メモ
 
 設計判断は [DESIGN.md](DESIGN.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) に記録しています。
+
+## ライセンス
+
+この Mod 本体は MIT License です（[LICENSE](LICENSE)）。なお [LICENSE.txt](LICENSE.txt) は依存する Minecraft Forge 本体のライセンス（LGPL 2.1）であり、この Mod 本体のライセンスとは別です。
